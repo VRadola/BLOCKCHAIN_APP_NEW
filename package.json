@@ -1,0 +1,29 @@
+{
+  "name": "blockchain_app_new",
+  "version": "1.0.0",
+  "description": "Kod none - web stranica kafica s programom vjernosti na blockchainu",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "hardhat test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VRadola/BLOCKCHAIN_APP_NEW.git"
+  },
+  "keywords": [],
+  "author": "Vito Radola",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/VRadola/BLOCKCHAIN_APP_NEW/issues"
+  },
+  "homepage": "https://github.com/VRadola/BLOCKCHAIN_APP_NEW#readme",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox-mocha-ethers": "^4.0.0",
+    "@openzeppelin/contracts": "^5.6.1",
+    "hardhat": "^3.22.0"
+  }
+}

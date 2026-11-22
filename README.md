@@ -1,5 +1,5 @@
-# Naziv projekta
+# Kod none
 
-Autor: Ime Prezime
+Autor: Vito Radola
 
-Jedna rečenica: što aplikacija radi i za koju zajednicu.
+Web stranica kafića "Kod none" s programom vjernosti na blockchainu: gosti za kupnje dobivaju bodove (token KNB) i troše ih na nagrade.

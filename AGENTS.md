@@ -1,7 +1,6 @@
 # Pravila projekta
 
 ## Projekt
-<<<<<<< HEAD
 - Naziv: Kod none
 - Zajednica: kafić "Kod none"
 - Opis: Web stranica kafića "Kod none" (predstavljanje, meni, radno vrijeme i kontakt) s budućim programom vjernosti na blockchainu, namijenjena gostima kafića.
@@ -9,7 +8,8 @@
 ## Stack (koristi točno ove verzije)
 - Frontend: Vue 3 (script setup), Pinia, Vite, u mapi frontend/
 - Pametni ugovori (od T4): Solidity ^0.8.24, OpenZeppelin Contracts 5.x,
-  Hardhat 3 (ESM, TypeScript), testovi: Mocha + ethers v6
+  Hardhat 3 (JavaScript, ESM, network.connect()), testovi: Mocha + chai + ethers v6
+- Lokalna mreža za testove i objavu: Hardhat node (chainId 31337)
 - Mreža: Sepolia (chainId 11155111)
 
 ## Pravila rada
@@ -23,4 +23,4 @@
 - Na kraju ukratko objasni što si promijenio i zašto.
 
 ## Greške koje je AI već radio u ovom projektu
-- (dopunjava student)
+- T4: sam je odabrao kriterije prihvaćanja i odmah napisao ugovor i testove. Kriterije za SPEC.md uvijek prvo prikaži i pričekaj potvrdu.
