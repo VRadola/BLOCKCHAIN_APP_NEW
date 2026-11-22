@@ -33,7 +33,8 @@ Napiši novi token za blockchain aplikaciju Kafić kod none uz PDF upute sa pred
 - Što je AI napravio drugačije nego što sam očekivao: Sam je odabrao kriterije K1–K14 i napisao ugovor, testove i deploy skriptu u jednom potezu, umjesto da mi prvo pokaže kriterije na potvrdu.
 - Što sam dodao u AGENTS.md: Maknut nedovršeni merge marker (iz T2), "TypeScript" zamijenjen s "JavaScript, ESM, network.connect()", dodana lokalna Hardhat mreža i prva greška AI-ja.
 - Provjera: npx hardhat build bez grešaka i upozorenja, npx hardhat test → 14 passing, objava na npx hardhat node (vidi niže).
-- Commit: (dopuni nakon commitanja)
+- Commit:
+5ebf84b (E4: Hardhat projekt), 96d27d3 (E4: testovi tokena), 1bc7722 (E4: skripta za objavu)
 
 ## Vježba 4: testovi
 - Prompt: Napiši novi token (program vjernosti "Kod none") — AI je napisao sučelje IKodNoneBodovi, ugovor KodNoneBodovi (ERC-20, 0 decimala, neprenosivi bodovi), kriterije K1–K14 u docs/SPEC.md i testove u test/KodNoneBodovi.test.js
