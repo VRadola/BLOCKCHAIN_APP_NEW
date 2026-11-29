@@ -61,7 +61,7 @@ Ugovor bi nestao, jer lokalni čvor drži lanac samo u memoriji; nakon ponovnog 
 ## Vježba 5: pregled koda i sigurnost
 - Dio 1 (ručni pregled): docs/SIGURNOST.md, provjere P1–P10. Jedini problem: P10 (renounceOwnership).
 - Dio 2 (AI pregledavač): AI je dao 6 nalaza (N1–N6); prihvaćen 1 (N1), odbijeno 5 s razlogom (tablica u docs/SIGURNOST.md).
-- Usporedba s Dijelom 1: [PREFORMULIRAJ SVOJIM RIJEČIMA] Ja i AI smo oboje našli problem s renounceOwnership (P10 = N1), a AI je dodatno opisao samododjelu bodova administratora, front-running i prijenos vlasništva u jednom koraku, koje sam ja odbio jer proizlaze iz povjerenja u osoblje.
+- Usporedba s Dijelom 1: Ja i AI smo oboje našli problem s renounceOwnership (P10 = N1); approve i osobne podatke u razlog/nagrada primijetio sam već u P5 i P8, ali ih nisam smatrao problemom, a samo je AI spomenuo samododjelu bodova administratora, front-running micanja administratora i prijenos vlasništva u jednom koraku, koje sam odbio jer proizlaze iz povjerenja u osoblje ili traže novu funkcionalnost.
 - Napadački test S1 na kodu prije popravka (commit 6656f02):
 ```
   Sigurnost
