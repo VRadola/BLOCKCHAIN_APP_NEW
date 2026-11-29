@@ -23,4 +23,29 @@ describe("Sigurnost", function () {
     await token.connect(vlasnik).postaviAdministratora(konobar.address, false);
     expect(await token.jeAdministrator(konobar.address)).to.equal(false);
   });
+
+  it("S2: napadac ne moze preuzeti bodove preko approve i transferFrom", async function () {
+    await token.connect(konobar).dodijeliBodove(gost.address, 20, "Kava");
+    // approve prolazi (N5), ali dozvola se ne moze iskoristiti
+    await token.connect(gost).approve(napadac.address, 20);
+
+    await expect(token.connect(napadac).transferFrom(gost.address, napadac.address, 20))
+      .to.be.revertedWith("Bodovi nisu prenosivi");
+    expect(await token.balanceOf(gost.address)).to.equal(20n);
+    expect(await token.balanceOf(napadac.address)).to.equal(0n);
+  });
+
+  it("S3: napadac ne moze pozvati funkcije vlasnika", async function () {
+    await expect(token.connect(napadac).transferOwnership(napadac.address))
+      .to.be.revertedWithCustomError(token, "OwnableUnauthorizedAccount")
+      .withArgs(napadac.address);
+    await expect(token.connect(napadac).postaviAdministratora(napadac.address, true))
+      .to.be.revertedWithCustomError(token, "OwnableUnauthorizedAccount")
+      .withArgs(napadac.address);
+    await expect(token.connect(napadac).renounceOwnership())
+      .to.be.revertedWith("Odricanje nije dopusteno");
+
+    expect(await token.owner()).to.equal(vlasnik.address);
+    expect(await token.jeAdministrator(napadac.address)).to.equal(false);
+  });
 });

@@ -57,3 +57,37 @@ Objava sprema cijeli bytecode ugovora na lanac i izvršava konstruktor, a postav
 - Što bi se dogodilo s ugovorom da sad ugasim npx hardhat node?
 Ugovor bi nestao, jer lokalni čvor drži lanac samo u memoriji; nakon ponovnog pokretanja kreće prazan lanac i ugovor treba ponovno objaviti
 
+
+## Vježba 5: pregled koda i sigurnost
+- Dio 1 (ručni pregled): docs/SIGURNOST.md, provjere P1–P10. Jedini problem: P10 (renounceOwnership).
+- Dio 2 (AI pregledavač): AI je dao 6 nalaza (N1–N6); prihvaćen 1 (N1), odbijeno 5 s razlogom (tablica u docs/SIGURNOST.md).
+- Usporedba s Dijelom 1: [PREFORMULIRAJ SVOJIM RIJEČIMA] Ja i AI smo oboje našli problem s renounceOwnership (P10 = N1), a AI je dodatno opisao samododjelu bodova administratora, front-running i prijenos vlasništva u jednom koraku, koje sam ja odbio jer proizlaze iz povjerenja u osoblje.
+- Napadački test S1 na kodu prije popravka (commit 6656f02):
+```
+  Sigurnost
+    1) S1: vlasnik se ne moze odreci vlasnistva pa kompromitirani administrator ostaje zauvijek
+
+  14 passing
+  1 failing
+
+  AssertionError: Expected transaction to be reverted with reason 'Odricanje nije dopusteno', but it didn't revert
+```
+- Popravak (commit 1f3ac17): u KodNoneBodovi.sol preklopljen renounceOwnership() koji uvijek pada s "Odricanje nije dopusteno". Nakon popravka: npx hardhat test → 17 passing (K1–K14, S1–S3). Stari testovi iz Vježbe 4 nisu se morali mijenjati.
+- Zaštitni testovi: S2 (approve + transferFrom pada s "Bodovi nisu prenosivi"), S3 (napadač ne može pozvati transferOwnership, postaviAdministratora ni renounceOwnership).
+
+## Vježba 5: na blockchainu nema tajni
+- Ispis npx hardhat run scripts/tajne.js:
+```
+slot 0: 0x0000000000000000000000000000000000000000000000000000000000000000
+slot 1: 0x0000000000000000000000000000000000000000000000000000000000000000
+slot 2: 0x0000000000000000000000000000000000000000000000000000000000000000
+slot 3: 0x4b6f64206e6f6e6520626f646f7669000000000000000000000000000000001e
+slot 4: 0x4b4e420000000000000000000000000000000000000000000000000000000006
+slot 5: 0x000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb92266
+slot 6: 0x0000000000000000000000000000000000000000000000000000000000000000
+slot 7: 0x0000000000000000000000000000000000000000000000000000000000000000
+```
+- Prepoznati slotovi: slot 0–2 su salda, dozvole i ukupna količina (prazni jer još nema bodova). Slot 3 je naziv: 4b6f64206e6f6e6520626f646f7669 su ASCII kodovi za "Kod none bodovi", a zadnji bajt 1e (30) je dvostruka duljina teksta (15 znakova). Slot 4 je simbol "KNB" (4b4e42, duljina 06 = 2·3). Slot 5 je adresa vlasnika iz Ownable (0xf39f...2266), iako je ta varijabla private. Slot 6 je mapping administratori; sam slot je prazan, a vrijednosti su na adresama izračunatim iz keccak256(adresa, 6).
+- Zašto u ugovor nikad ne spremam lozinku, kod za popust ili osobni podatak: svaki čvor ima kopiju memorije ugovora i bilo tko može pročitati svaki slot samo s adresom ugovora, bez obzira na private.
+- Commit:
+8e625d9 (E5: sigurnosni pregled), 6656f02 (E5: test S1 (pada)), 1f3ac17 (E5: popravak S1)
