@@ -52,6 +52,11 @@ contract KodNoneBodovi is ERC20, Ownable, IKodNoneBodovi {
         return administratori[racun];
     }
 
+    // Odricanje od vlasnistva bi zauvijek onemogucilo micanje administratora (S1).
+    function renounceOwnership() public pure override {
+        revert("Odricanje nije dopusteno");
+    }
+
     // Dopusteni su samo mint (from = 0) i burn (to = 0); obican transfer pada.
     function _update(address from, address to, uint256 value) internal override {
         require(from == address(0) || to == address(0), "Bodovi nisu prenosivi");
