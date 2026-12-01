@@ -24,3 +24,4 @@
 
 ## Greške koje je AI već radio u ovom projektu
 - T4: sam je odabrao kriterije prihvaćanja i odmah napisao ugovor i testove. Kriterije za SPEC.md uvijek prvo prikaži i pričekaj potvrdu.
+- T6: na Sepoliji je dva puta pogodio gasLimit (100 000, pa 200 000) umjesto da prvo izmjeri, pa su transakcije ostale bez gasa. Za javnu mrežu uvijek koristi procjenu čvora (estimateGas) uz rezervu, a ne fiksni broj.
