@@ -45,7 +45,7 @@ Treba objaviti token na testnu mrežu na način kao u pdf-u, polako i uz objašn
 - Što sam dodao u AGENTS.md: Grešku AI-ja iz T6 (pogađanje gasLimita umjesto procjene čvora uz rezervu).
 - Provjera: README s adresom i poveznicama, Etherscan (Success, blok, gas, događaji), Blockscout (verified, balanceOf(vito) = 10), npx hardhat test → 17 passing.
 - Commit:
-12f0f8c (E6: objava na Sepoliji), (E6: verifikacija i README)
+12f0f8c (E6: objava na Sepoliji), 36fc6e4 (E6: verifikacija i README)
 
 ## Vježba 4: testovi
 - Prompt: Napiši novi token (program vjernosti "Kod none") — AI je napisao sučelje IKodNoneBodovi, ugovor KodNoneBodovi (ERC-20, 0 decimala, neprenosivi bodovi), kriterije K1–K14 u docs/SPEC.md i testove u test/KodNoneBodovi.test.js
